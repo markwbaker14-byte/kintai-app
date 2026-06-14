@@ -1,0 +1,16 @@
+{
+  "name": "kintai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.16.0",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.0.0"
+  }
+}

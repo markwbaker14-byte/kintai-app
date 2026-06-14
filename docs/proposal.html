@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>勤怠記録システム ご説明資料</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Yu Gothic UI','Yu Gothic','Meiryo','Hiragino Kaku Gothic ProN',sans-serif;
+    color: #1f2937; font-size: 10.8pt; line-height: 1.6; margin: 0;
+  }
+  h1 { font-size: 19pt; margin: 0 0 2px; color: #0f172a; }
+  .sub { color: #6b7280; font-size: 9.5pt; margin-bottom: 14px; }
+  h2 {
+    font-size: 13pt; color: #0e8f5b; margin: 20px 0 8px;
+    border-bottom: 2px solid #d6efe3; padding-bottom: 4px;
+  }
+  h3 { font-size: 11pt; margin: 14px 0 4px; color: #1f2937; }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 4px 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  strong { color: #0b6e48; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.8pt; }
+  th, td { border: 1px solid #d7dce4; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef3f8; color: #243044; font-weight: 700; }
+  .note {
+    background: #fff8e6; border: 1px solid #f0dca6; border-radius: 6px;
+    padding: 10px 14px; margin: 10px 0; font-size: 10pt;
+  }
+  .lead { background: #f3f7fb; border-left: 4px solid #0e8f5b; padding: 10px 14px; border-radius: 4px; }
+  .figure { float: right; width: 168px; margin: 0 0 10px 18px; text-align: center; }
+  .figure img { width: 100%; border-radius: 10px; box-shadow: 0 8px 20px rgba(30,41,59,.14); }
+  .figure figcaption { font-size: 8.5pt; color: #6b7280; margin-top: 4px; }
+  .star { color: #0e8f5b; }
+  .pagebreak { page-break-before: always; }
+  .clear { clear: both; }
+  .small { font-size: 9pt; color: #6b7280; }
+</style>
+</head>
+<body>
+
+<h1>勤怠記録システム ご説明資料</h1>
+<div class="sub">作成日: 2026-06-04 ／ 用途: クライアントご説明用</div>
+
+<h2>1. これは何か（ひとことで）</h2>
+<p><strong>スマホで「出勤」「退勤」をワンタップするだけの、かんたんな勤怠記録の仕組み</strong>です。</p>
+<ul>
+  <li>専用の機械やタイムカードは不要。スタッフのスマホだけで完結します。</li>
+  <li>押した時刻が自動で記録され、<strong>月ごとにCSV（Excelで開ける表）で出力</strong>できます。</li>
+  <li>位置づけは「<strong>補助的・簡易的な勤怠の記録</strong>」です。本人が押した時刻を集める仕組みであり、給与計算の根拠となる厳密な労働時間の記録ではありません。</li>
+</ul>
+
+<h2>2. 仕組み（LINE版・現行案）</h2>
+<ol>
+  <li>スタッフがLINEで会社の公式アカウントを「友だち追加」し、最初に<strong>名前を送信</strong>して登録。</li>
+  <li>トーク画面の下に出る<strong>メニューの「出勤」「退勤」ボタンをタップ</strong>。</li>
+  <li>サーバーが時刻を記録し、「出勤を記録しました（6/04 09:01）」と<strong>確認メッセージを返信</strong>。</li>
+  <li>管理者は<strong>月次でCSVを出力</strong>し、各人の勤務セッション（出勤〜退勤）を一覧で確認。</li>
+</ol>
+<h3>この方式の良いところ</h3>
+<ul>
+  <li>普段使っているLINEで完結するので、<strong>スタッフ側の学習コストがほぼゼロ</strong>。新しいアプリのインストール不要。</li>
+  <li><strong>二重打刻や押し忘れがあっても壊れません。</strong>記録はすべて残り、CSVに「退勤打刻なし」等と<strong>状態が表示</strong>されるので後から確認・修正できます。</li>
+  <li>返信メッセージはLINEの料金対象外のため、<strong>月額0円</strong>での運用が可能。</li>
+</ul>
+
+<h2>3. できること / できないこと（重要な前提）</h2>
+<table>
+  <tr><th style="width:50%">できること</th><th>できないこと（今回のスコープ外）</th></tr>
+  <tr><td>出勤・退勤のワンタップ記録</td><td>休憩時間の記録</td></tr>
+  <tr><td>名前での本人登録</td><td>残業・深夜・法定労働時間の自動計算</td></tr>
+  <tr><td>月次CSV出力（実働時間つき）</td><td>労働基準法などの法令対応</td></tr>
+  <tr><td>打刻漏れ・二重打刻の見える化</td><td>なりすまし防止・位置情報による打刻制限</td></tr>
+</table>
+<div class="note"><strong>ご確認のお願い：</strong> この仕組みを将来「給与・残業代の支払い根拠」にする場合は、前提が変わるため<strong>作り直しが必要</strong>になります。現時点ではあくまで「ざっくり勤務時間を把握する補助ツール」としてご提案しています。</div>
+
+<h2>4. 費用の目安</h2>
+<ul>
+  <li><strong>月額0円を想定</strong>（小規模利用の場合）。サーバー・データベース（Cloudflare）は無料枠の範囲内、LINE公式アカウントも返信のみの利用で無料プランで運用可能。</li>
+  <li>通常の店舗・小チーム規模であれば無料枠に収まる見込みです。</li>
+  <li><span class="small">（※リマインド通知などを将来追加する場合のみ、LINEの送信数に応じた費用が発生します。現状は通知を送らない設計です。）</span></li>
+</ul>
+
+<h2>5. 現在の状況</h2>
+<ul>
+  <li>記録の中核（サーバー・データベース・CSV出力・打刻ロジック）は<strong>完成・動作テスト済み</strong>。</li>
+  <li>LINEのメニュー画像とボタン設定も<strong>作成済み</strong>。</li>
+  <li>残りは<strong>本番のLINEアカウントへの接続作業のみ</strong>。ご承認いただければ短期間で稼働できます。</li>
+</ul>
+
+<div class="pagebreak"></div>
+
+<h2>6. 「LINE公式アカウントは使いたくない」場合の代替案</h2>
+<p class="lead">LINE公式アカウントの開設・運用に懸念がある場合でも、<strong>同じ目的は別の方法で実現できます</strong>。重要な点として、<strong>今作った中核部分（データベース・記録・CSV出力）は代替案A・Bでもそのまま流用できる</strong>ため、これまでの開発は無駄になりません。</p>
+
+<figure class="figure">
+  <img src="__MOCK__" alt="Webアプリ画面イメージ" />
+  <figcaption>代替案A：画面イメージ</figcaption>
+</figure>
+
+<h3><span class="star">★</span> 代替案A：Webアプリ（ブラウザでワンタップ）— 第一のおすすめ</h3>
+<ul>
+  <li>スタッフは<strong>個人専用のURL</strong>をスマホのホーム画面に追加し、開いて「出勤／退勤」をタップするだけ。</li>
+  <li>見た目・操作感はLINE版とほぼ同じ。<strong>LINEもアプリも不要</strong>。</li>
+  <li><strong>公式アカウントの開設・管理が一切不要。</strong>「個人LINEを業務に使わせたくない」も解決。</li>
+  <li>既存のサーバー・DB・CSVをそのまま使えるので、追加で必要なのは<strong>画面の開発のみ</strong>。</li>
+  <li>月額0円運用が可能（無料のサーバー用URLを使えば独自ドメインも不要）。</li>
+</ul>
+<div class="clear"></div>
+
+<h3>代替案B：店頭QRコード ＋ Web打刻</h3>
+<ul>
+  <li>お店・現場に<strong>QRコードを掲示</strong>。スタッフがスマホで読み取り→打刻画面でタップ。</li>
+  <li>出勤して現場で押す運用に向きます（自宅からの打刻を防ぎたい場合にも有効）。</li>
+  <li>中身は代替案Aと同じ。<strong>個人別QR</strong>にすれば「誰が」の識別も自動。月額0円運用が可能。</li>
+</ul>
+
+<h3>代替案C：Googleフォーム ＋ スプレッドシート</h3>
+<ul>
+  <li>スタッフが簡単な<strong>フォーム</strong>（名前＋出勤/退勤を選んで送信）を提出。Googleの表に自動集計。</li>
+  <li><strong>開発不要・最短で導入可能</strong>。Googleアカウントだけで完結し、完全無料。</li>
+  <li>操作は「ワンタップ」ではなく「開いて選んで送信」になり、利便性はやや下がります。</li>
+</ul>
+
+<h3>（参考）LINEを使う場合でも「運用負担」は実はごく僅か</h3>
+<ul>
+  <li>自動応答・あいさつメッセージはオフにするだけ（初回設定のみ）。こちらから宣伝・通知を送る運用はしません。</li>
+  <li>日々の作業は「月末にCSVを出す」程度です。</li>
+</ul>
+
+<h2>7. 方式の比較</h2>
+<table>
+  <tr>
+    <th>方式</th><th>使い勝手</th><th>導入の手間</th><th>月額費用</th><th>スタッフ側の負担</th><th>既存開発の流用</th>
+  </tr>
+  <tr><td><strong>LINE版（現行）</strong></td><td>◎ 普段のLINEで1タップ</td><td>公式アカウント開設＋設定</td><td>0円想定</td><td>友だち追加＋名前登録</td><td>―（これが本体）</td></tr>
+  <tr><td><strong>A. Webアプリ</strong></td><td>◎ ブラウザで1タップ</td><td>画面の追加開発</td><td>0円想定</td><td>個人URLをホームに追加</td><td>◎ 大（中核そのまま）</td></tr>
+  <tr><td><strong>B. QR＋Web</strong></td><td>◯ QRを読んでタップ</td><td>A＋QR掲示</td><td>0円想定</td><td>QRを読む</td><td>◎ 大</td></tr>
+  <tr><td><strong>C. Googleフォーム</strong></td><td>△ 開いて選んで送信</td><td>小（開発不要）</td><td>0円</td><td>フォーム送信</td><td>―（別方式）</td></tr>
+</table>
+
+<h2>8. ご相談したいこと（次のステップ）</h2>
+<ol>
+  <li><strong>どの方式で進めるか</strong>（LINE版 / Webアプリ / QR / Googleフォーム）。</li>
+  <li>利用人数の規模（費用・運用の前提確認のため）。</li>
+  <li>打刻を「現場のみ」に限定したいか（→ B案や位置の扱いの検討材料）。</li>
+  <li>この勤怠データを将来<strong>給与計算に使う予定があるか</strong>（あるなら前提を作り直す必要あり）。</li>
+</ol>
+<p class="small">ご希望の方向が決まれば、その方式に合わせて最短で稼働できる形に仕上げます。</p>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  Rich menu image source. Edit here, then run render.ps1 to produce menu.png
+  (2500x843) via headless Edge/Chrome. Two equal tiles: 出勤 (left) / 退勤 (right),
+  matching the two postback areas in richmenu.json.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html, body { margin: 0; padding: 0; }
+      svg { display: block; }
+    </style>
+  </head>
+  <body>
+    <svg width="2500" height="843" viewBox="0 0 2500 843" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gIn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#18a86e" />
+          <stop offset="1" stop-color="#0e8f5b" />
+        </linearGradient>
+        <linearGradient id="gOut" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#46536f" />
+          <stop offset="1" stop-color="#313b51" />
+        </linearGradient>
+      </defs>
+
+      <!-- tiles -->
+      <rect x="0" y="0" width="1250" height="843" fill="url(#gIn)" />
+      <rect x="1250" y="0" width="1250" height="843" fill="url(#gOut)" />
+      <!-- subtle seam between the two tap areas -->
+      <rect x="1248" y="0" width="4" height="843" fill="#000000" opacity="0.12" />
+
+      <!-- ===== left: 出勤 / CLOCK IN ===== -->
+      <!-- icon: arrow down into a tray (login / clock-in) -->
+      <g stroke="#ffffff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M625 165 V300 M583 258 L625 300 L667 258" />
+        <path d="M553 285 V345 H697 V285" />
+      </g>
+      <text x="625" y="585" text-anchor="middle"
+            font-family="'Yu Gothic UI','Yu Gothic','Meiryo','MS PGothic',sans-serif"
+            font-size="190" font-weight="700" fill="#ffffff">出勤</text>
+      <text x="625" y="685" text-anchor="middle"
+            font-family="'Segoe UI',Arial,sans-serif"
+            font-size="50" letter-spacing="10" fill="#ffffff" opacity="0.85">CLOCK&#160;IN</text>
+
+      <!-- ===== right: 退勤 / CLOCK OUT ===== -->
+      <!-- icon: arrow up out of a tray (logout / clock-out) -->
+      <g stroke="#ffffff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1803 285 V345 H1947 V285" />
+        <path d="M1875 315 V165 M1833 207 L1875 165 L1917 207" />
+      </g>
+      <text x="1875" y="585" text-anchor="middle"
+            font-family="'Yu Gothic UI','Yu Gothic','Meiryo','MS PGothic',sans-serif"
+            font-size="190" font-weight="700" fill="#ffffff">退勤</text>
+      <text x="1875" y="685" text-anchor="middle"
+            font-family="'Segoe UI',Arial,sans-serif"
+            font-size="50" letter-spacing="10" fill="#ffffff" opacity="0.85">CLOCK&#160;OUT</text>
+    </svg>
+  </body>
+</html>

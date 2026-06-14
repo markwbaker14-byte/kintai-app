@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- 代替案A（Webアプリ）のスマホ画面モック。render.ps1 で punch-mock.png に書き出す。 -->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        --green1: #16a86e; --green2: #0e8f5b;
+        --slate1: #46536f; --slate2: #313b51;
+        --ink: #1f2937; --muted: #6b7280; --line: #e6e9ef;
+      }
+      html, body {
+        width: 1000px; height: 1600px;
+        font-family: 'Yu Gothic UI','Yu Gothic','Meiryo','Hiragino Kaku Gothic ProN',sans-serif;
+        background: radial-gradient(120% 90% at 50% 0%, #eef3f8 0%, #dfe6ef 100%);
+      }
+      .stage { width: 1000px; height: 1600px; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; }
+
+      /* phone */
+      .phone { width: 470px; height: 980px; background: #0f172a; border-radius: 62px;
+        padding: 16px; box-shadow: 0 40px 90px rgba(20,30,55,.28); position: relative; }
+      .screen { width: 100%; height: 100%; background: #f5f7fa; border-radius: 48px;
+        overflow: hidden; position: relative; }
+      .notch { position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+        width: 150px; height: 30px; background: #0f172a; border-radius: 16px; z-index: 5; }
+
+      /* status bar */
+      .status { height: 56px; display: flex; align-items: center; justify-content: space-between;
+        padding: 0 34px; font-size: 22px; font-weight: 600; color: #1f2937; }
+      .status .dots { letter-spacing: 3px; }
+
+      /* header */
+      .head { padding: 6px 34px 0; }
+      .head .app { font-size: 22px; color: var(--muted); font-weight: 600; letter-spacing: 1px; }
+      .head .hello { font-size: 34px; color: var(--ink); font-weight: 700; margin-top: 6px; }
+
+      /* clock card */
+      .clock { margin: 22px 34px 0; background: #ffffff; border-radius: 26px; padding: 26px 28px;
+        box-shadow: 0 8px 24px rgba(30,41,59,.06); border: 1px solid var(--line); text-align: center; }
+      .clock .date { font-size: 26px; color: var(--muted); font-weight: 600; }
+      .clock .time { font-size: 76px; color: var(--ink); font-weight: 800; line-height: 1.1; margin-top: 4px;
+        letter-spacing: 1px; }
+      .pill { display: inline-block; margin-top: 12px; padding: 8px 20px; border-radius: 999px;
+        background: #eef1f6; color: #5b6473; font-size: 22px; font-weight: 700; }
+
+      /* buttons */
+      .btns { margin: 24px 34px 0; display: flex; flex-direction: column; gap: 18px; }
+      .btn { display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: 24px;
+        color: #fff; box-shadow: 0 12px 26px rgba(20,30,55,.16); }
+      .btn .ic { width: 56px; height: 56px; flex: 0 0 56px; }
+      .btn .tx .ja { font-size: 42px; font-weight: 800; line-height: 1; }
+      .btn .tx .en { font-size: 20px; font-weight: 600; opacity: .85; letter-spacing: 3px; margin-top: 6px; }
+      .btn.in  { background: linear-gradient(180deg, var(--green1), var(--green2)); }
+      .btn.out { background: linear-gradient(180deg, var(--slate1), var(--slate2)); }
+
+      /* recent */
+      .recent { margin: 26px 34px 0; }
+      .recent .t { font-size: 22px; color: var(--muted); font-weight: 700; margin-bottom: 10px; padding-left: 4px; }
+      .row { display: flex; align-items: center; justify-content: space-between; background: #fff;
+        border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin-bottom: 12px; }
+      .row .d { font-size: 24px; color: var(--ink); font-weight: 700; }
+      .row .v { font-size: 23px; color: #4b5563; font-weight: 600; }
+      .row .v b { color: var(--green2); }
+      .row .v i { color: var(--slate1); font-style: normal; }
+
+      .foot { text-align: center; font-size: 19px; color: #9aa3b2; margin-top: 18px; }
+      .caption { margin-top: 26px; font-size: 24px; color: #5b6473; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="status"><span>9:41</span><span class="dots">●●●  ▮▮</span></div>
+
+          <div class="head">
+            <div class="app">勤怠記録</div>
+            <div class="hello">山田 太郎 さん</div>
+          </div>
+
+          <div class="clock">
+            <div class="date">6月4日（木）</div>
+            <div class="time">9:41</div>
+            <span class="pill">本日：まだ打刻がありません</span>
+          </div>
+
+          <div class="btns">
+            <div class="btn in">
+              <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M32 10 V40 M20 30 L32 42 L44 30" />
+                <path d="M15 44 V52 H49 V44" />
+              </svg>
+              <div class="tx"><div class="ja">出勤</div><div class="en">CLOCK IN</div></div>
+            </div>
+            <div class="btn out">
+              <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 44 V52 H49 V44" />
+                <path d="M32 44 V14 M20 26 L32 14 L44 26" />
+              </svg>
+              <div class="tx"><div class="ja">退勤</div><div class="en">CLOCK OUT</div></div>
+            </div>
+          </div>
+
+          <div class="recent">
+            <div class="t">最近の記録</div>
+            <div class="row"><span class="d">6/03（火）</span><span class="v"><b>出 09:02</b>　/　<i>退 18:30</i></span></div>
+            <div class="row"><span class="d">6/02（月）</span><span class="v"><b>出 08:58</b>　/　<i>退 17:45</i></span></div>
+          </div>
+
+          <div class="foot">このページのリンクはあなた専用です</div>
+        </div>
+      </div>
+      <div class="caption">スタッフのスマホ画面（イメージ）</div>
+    </div>
+  </body>
+</html>
